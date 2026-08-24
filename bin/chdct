@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Launch Christian's Handy Dandy Calorie Tracker locally.
+set -euo pipefail
+
+source_path="${BASH_SOURCE[0]}"
+while [[ -L "$source_path" ]]; do
+  source_dir="$(cd -P "$(dirname "$source_path")" && pwd)"
+  source_path="$(readlink "$source_path")"
+  [[ "$source_path" != /* ]] && source_path="$source_dir/$source_path"
+done
+app_dir="$(cd -P "$(dirname "$source_path")/.." && pwd)"
+port="${CHDCT_PORT:-8787}"
+url="http://127.0.0.1:${port}"
+log="${TMPDIR:-/tmp}/chdct-server.log"
+
+usage() {
+  printf '%s\n' \
+    'Usage: chdct' \
+    "Starts ChDCT at $url and opens it in your browser." \
+    'Set CHDCT_PORT to use a different local port.'
+}
+
+if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
+  usage
+  exit 0
+fi
+
+if [[ ! -f "$app_dir/index.html" ]]; then
+  printf 'chdct: app not found at %s\n' "$app_dir" >&2
+  exit 1
+fi
+
+is_chdct() {
+  curl --silent --fail --max-time 1 "$url/index.html" 2>/dev/null \
+    | grep -Fq "Christian's Handy Dandy Calorie Tracker"
+}
+
+if ! is_chdct; then
+  if curl --silent --fail --max-time 1 "$url/" >/dev/null 2>&1; then
+    printf 'chdct: port %s is already used by another application\n' "$port" >&2
+    printf 'Set another port, for example: CHDCT_PORT=8788 chdct\n' >&2
+    exit 1
+  fi
+  (cd "$app_dir" && python3 -m http.server "$port" --bind 127.0.0.1 >"$log" 2>&1 &)
+  for _ in {1..30}; do
+    is_chdct && break
+    sleep 0.1
+  done
+fi
+
+if ! is_chdct; then
+  printf 'chdct: local server did not start; see %s\n' "$log" >&2
+  exit 1
+fi
+
+if command -v open >/dev/null 2>&1; then
+  open "$url"
+elif command -v xdg-open >/dev/null 2>&1; then
+  xdg-open "$url" >/dev/null 2>&1
+else
+  printf '%s\n' "$url"
+fi

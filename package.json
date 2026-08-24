@@ -1,0 +1,10 @@
+{
+  "name": "chdct",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Christian's Handy Dandy Calorie Tracker — a local-first calorie and macro tracker.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

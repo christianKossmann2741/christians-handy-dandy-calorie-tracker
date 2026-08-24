@@ -1,0 +1,22 @@
+/* Search results: designed for scanning, not database archaeology. */
+.form-grid.three { grid-template-columns: repeat(3, 1fr); }
+.search-label { display: block; }
+.search-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
+.search-badge { display: inline-flex; width: auto; flex: 0 0 auto; padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--green), transparent 72%); border-radius: 999px; color: var(--green); background: color-mix(in srgb, var(--pale), transparent 38%); font: 500 9px 'DM Mono', monospace; letter-spacing: .5px; }
+#foodSearch { height: 48px; margin-top: 0; padding-left: 15px; border-color: color-mix(in srgb, var(--green), var(--line) 64%); box-shadow: inset 0 0 0 1px transparent, 0 5px 18px #1d292208; transition: border-color .18s, box-shadow .18s, transform .18s; }
+#foodSearch:focus { border-color: var(--green); outline-color: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green), transparent 88%), 0 8px 24px #1d29220d; transform: translateY(-1px); }
+.search-status { min-height: 16px; margin: 6px 2px 12px; color: var(--muted); font: 500 10px/1.4 'DM Mono', monospace; }
+.food-results { max-height: 310px; overflow: auto; margin: -3px 0 14px; border: 1px solid transparent; border-radius: 12px; background: var(--surface); scrollbar-width: thin; }
+.food-results:not(:empty) { border-color: var(--line); box-shadow: 0 12px 30px #1d292212; }
+.food-result { display: flex; width: 100%; min-height: 58px; justify-content: space-between; align-items: center; gap: 18px; text-align: left; border-radius: 0; padding: 10px 13px; border-bottom: 1px solid var(--line); background: var(--surface); font-size: 12px; transition: background .14s, padding-left .14s; }
+.food-result:last-child { border-bottom: 0; }
+.food-result:hover, .food-result:focus-visible { filter: none; padding-left: 17px; background: color-mix(in srgb, var(--pale), var(--surface) 55%); }
+.food-result > span { line-height: 1.42; }
+.food-result span small { display: block; margin-bottom: 2px; color: var(--muted); font: 500 8px 'DM Mono', monospace; letter-spacing: .8px; }
+.food-result b { min-width: 78px; color: var(--green); text-align: right; white-space: nowrap; font: 600 14px 'DM Mono', monospace; }
+.food-result b small { display: block; margin-top: 2px; color: var(--muted); font-size: 8px; font-weight: 500; letter-spacing: .2px; }
+.food-result.best-match { background: color-mix(in srgb, var(--pale), var(--surface) 66%); box-shadow: inset 3px 0 var(--gold); }
+.food-result.best-match span small { color: #8a641f; }
+.no-results { margin: 13px; color: var(--muted); font-size: 12px; }
+.selected-food { margin: 0 0 14px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--green), transparent 78%); border-radius: 10px; background: color-mix(in srgb, var(--pale), var(--surface) 30%); color: var(--green); font: 500 11px 'DM Mono', monospace; }
+@media (max-width: 620px) { .form-grid.three { grid-template-columns: 1fr 1fr; } .form-grid.three label:last-child { grid-column: span 2; } .food-result { padding: 10px; } .food-result > span { max-width: 64vw; } .search-badge { display: none; } }
